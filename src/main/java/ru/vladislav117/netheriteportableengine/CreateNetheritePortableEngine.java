@@ -7,6 +7,7 @@ import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
 import dev.simulated_team.simulated.Simulated;
 import dev.simulated_team.simulated.content.blocks.portable_engine.PortableEngineBlockEntity;
+import dev.simulated_team.simulated.service.SimInventoryService;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -73,6 +74,9 @@ public class CreateNetheritePortableEngine {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            SimInventoryService.INSTANCE.registerInventory((PortableEngineBlockEntity be, net.minecraft.core.Direction dir) -> be.inventory)
+                    .accept(NETHERITE_PORTABLE_ENGINE_BE.get());
+
             BlockStressValues.CAPACITIES.register(NETHERITE_PORTABLE_ENGINE.get(), () -> 256.0);
             BlockStressValues.RPM.register(NETHERITE_PORTABLE_ENGINE.get(), new BlockStressValues.GeneratedRpm(32, false));
             registerTooltips();
